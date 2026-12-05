@@ -1,0 +1,8 @@
+{
+  "name": "PHICHAI INNO-LAB | แพลตฟอร์มพัฒนานักประดิษฐ์รุ่นเยาว์",
+  "description": "แพลตฟอร์มการเรียนรู้แบบลงมือทำจริง สำรวจปัญหาชุมชน เรียนรู้เครื่องมือสร้างสิ่งประดิษฐ์ และแบ่งปันผลงานนวัตกรรมนักเรียน",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

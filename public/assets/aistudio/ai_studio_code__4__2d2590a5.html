@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PHICHAI INNO-LAB | แพลตฟอร์มพัฒนานักประดิษฐ์รุ่นเยาว์</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Prompt', sans-serif; }
+    .fade-in { animation: fadeIn 0.3s ease-in-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <nav class="glass-nav border-b border-slate-200 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16 items-center gap-2">
+        <!-- Brand -->
+        <div class="flex items-center gap-2.5 cursor-pointer shrink-0" onclick="switchTab('home')">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white shadow-md shadow-blue-500/20">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-bold text-base sm:text-lg tracking-tight text-slate-900">PHICHAI <span class="text-blue-600">INNO-LAB</span></span>
+            <p class="text-[11px] text-slate-500 -mt-1 hidden sm:block">Young Innovators Platform</p>
+          </div>
+        </div>
+
+        <!-- Desktop Menu -->
+        <div class="hidden lg:flex items-center space-x-1 bg-slate-100 p-1 rounded-xl">
+          <button onclick="switchTab('home')" id="nav-home" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition">หน้าแรก</button>
+          <button onclick="switchTab('problems')" id="nav-problems" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition">🔍 ปัญหาชุมชน</button>
+          <button onclick="switchTab('learn')" id="nav-learn" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition">📚 แหล่งเรียนรู้</button>
+          <button onclick="switchTab('showcase')" id="nav-showcase" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition">🚀 ผลงานนักเรียน</button>
+        </div>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-2">
+          <button onclick="openSubmitModal()" class="hidden sm:flex bg-orange-500 hover:bg-orange-600 text-white text-xs sm:text-sm font-medium px-3 py-2 rounded-xl shadow-sm shadow-orange-500/20 transition items-center gap-1">
+            <span>+ แจ้งปัญหา</span>
+          </button>
+          <button onclick="goToSubmitWork()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-medium px-3 py-2 rounded-xl shadow-sm shadow-emerald-600/20 transition flex items-center gap-1">
+            <span>+ ส่งผลงาน</span>
+          </button>
+
+          <!-- Auth Area -->
+          <div id="auth-nav-area"></div>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div class="flex lg:hidden overflow-x-auto gap-2 pb-3 pt-1">
+        <button onclick="switchTab('home')" id="mnav-home" class="mnav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100">หน้าแรก</button>
+        <button onclick="switchTab('problems')" id="mnav-problems" class="mnav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100">🔍 ปัญหาชุมชน</button>
+        <button onclick="switchTab('learn')" id="mnav-learn" class="mnav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100">📚 แหล่งเรียนรู้</button>
+        <button onclick="switchTab('showcase')" id="mnav-showcase" class="mnav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100">🚀 ผลงานนักเรียน</button>
+        <button onclick="openSubmitModal()" class="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium bg-orange-100 text-orange-700">+ แจ้งปัญหา</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- ================= TAB 0: HOME ================= -->
+    <section id="tab-home" class="tab-section fade-in space-y-10">
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-900 text-white p-8 sm:p-12 shadow-xl">
+        <div class="absolute top-0 right-0 -mt-12 -mr-12 w-72 h-72 bg-blue-500/20 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -mb-12 -ml-12 w-64 h-64 bg-orange-500/20 rounded-full blur-3xl"></div>
+        
+        <div class="relative z-10 max-w-3xl space-y-5">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-medium text-blue-200">
+            ✨ พื้นที่บ่มเพาะนักประดิษฐ์รุ่นเยาว์ (Young Innovators)
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-bold leading-tight">
+            เปลี่ยน <span class="text-orange-400">ปัญหาในชุมชน</span><br>
+            ให้เป็น <span class="text-sky-300">นวัตกรรมสร้างสรรค์</span>
+          </h1>
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+            ยินดีต้อนรับสู่ <strong>PHICHAI INNO-LAB</strong> แพลตฟอร์มการเรียนรู้แบบลงมือทำจริง สำรวจโจทย์ปัญหาใกล้ตัว เรียนรู้เครื่องมือสร้างสิ่งประดิษฐ์ และแบ่งปันผลงานสู่ชุมชน
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button onclick="switchTab('problems')" class="bg-blue-600 hover:bg-blue-500 text-white font-medium px-6 py-3 rounded-xl shadow-lg shadow-blue-600/30 transition">
+              🔍 ออกตามหาปัญหาชุมชน
+            </button>
+            <button onclick="goToSubmitWork()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-medium px-6 py-3 rounded-xl shadow-lg shadow-emerald-500/20 transition">
+              📤 ส่งผลงานนักเรียน
+            </button>
+            <button onclick="switchTab('showcase')" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-medium px-6 py-3 rounded-xl transition">
+              🚀 ชมผลงานทั้งหมด
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Step Ecosystem Flow -->
+      <div>
+        <div class="text-center mb-6">
+          <h2 class="text-2xl font-bold text-slate-900">วงจรการพัฒนานวัตกร PHICHAI INNO-LAB</h2>
+          <p class="text-slate-500 text-sm mt-1">3 ขั้นตอนง่ายๆ ในการสร้างสรรค์สิ่งประดิษฐ์ที่ใช้งานได้จริง</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div onclick="switchTab('problems')" class="cursor-pointer group bg-white p-6 rounded-2xl border border-slate-200 hover:border-orange-300 hover:shadow-lg transition">
+            <div class="w-12 h-12 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition">🔍</div>
+            <div class="text-xs font-bold text-orange-500 uppercase tracking-wider mb-1">Step 1 : Empathize</div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">1. ค้นหาปัญหาในชุมชน</h3>
+            <p class="text-sm text-slate-600">สำรวจโจทย์จริงจากคนในพื้นที่ โรงเรียน และชุมชน เพื่อเลือกปัญหาที่อยากเข้าไปช่วยแก้ไข</p>
+          </div>
+
+          <div onclick="switchTab('learn')" class="cursor-pointer group bg-white p-6 rounded-2xl border border-slate-200 hover:border-blue-300 hover:shadow-lg transition">
+            <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition">📚</div>
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wider mb-1">Step 2 : Learn & Build</div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">2. แหล่งเรียนรู้ของนวัตกร</h3>
+            <p class="text-sm text-slate-600">ติดอาวุธทักษะ Design Thinking, Micro:bit, IoT, AI และการสร้างต้นแบบอย่างเป็นขั้นตอน</p>
+          </div>
+
+          <div onclick="switchTab('showcase')" class="cursor-pointer group bg-white p-6 rounded-2xl border border-slate-200 hover:border-emerald-300 hover:shadow-lg transition">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition">🚀</div>
+            <div class="text-xs font-bold text-emerald-500 uppercase tracking-wider mb-1">Step 3 : Share Impact</div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">3. แสดงผลงานนักเรียน</h3>
+            <p class="text-sm text-slate-600">นำเสนอนวัตกรรมที่สร้างเสร็จแล้ว พร้อมบันทึกผลลัพธ์การนำไปแก้ปัญหาจริงในชุมชน</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Stats -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 text-center">
+          <div id="stat-problems" class="text-3xl font-bold text-orange-500">0</div>
+          <div class="text-xs text-slate-500 mt-1">ปัญหาชุมชนในระบบ</div>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 text-center">
+          <div id="stat-showcases" class="text-3xl font-bold text-blue-600">0</div>
+          <div class="text-xs text-slate-500 mt-1">ผลงานนวัตกรรมนักเรียน</div>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 text-center">
+          <div id="stat-lessons" class="text-3xl font-bold text-indigo-600">0</div>
+          <div class="text-xs text-slate-500 mt-1">คอร์สเรียนนวัตกร</div>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 text-center">
+          <div class="text-3xl font-bold text-emerald-600">32+</div>
+          <div class="text-xs text-slate-500 mt-1">นักประดิษฐ์รุ่นเยาว์</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 1: COMMUNITY PROBLEMS ================= -->
+    <section id="tab-problems" class="tab-section hidden fade-in space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">🔍 ธนาคารปัญหาชุมชน (Community Problem Radar)</h2>
+          <p class="text-sm text-slate-500">ค้นหาโจทย์ปัญหาจริงในท้องถิ่น เพื่อรับไปพัฒนาเป็นโครงงานหรือสิ่งประดิษฐ์</p>
+        </div>
+        <button onclick="openSubmitModal()" class="bg-orange-500 hover:bg-orange-600 text-white text-sm font-medium px-4 py-2.5 rounded-xl transition self-start">
+          + แจ้งปัญหาชุมชนใหม่
+        </button>
+      </div>
+
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-grow">
+            <input type="text" id="problem-search" oninput="renderProblems()" placeholder="ค้นหาปัญหา เช่น ขยะ, ผู้สูงอายุ, เกษตร, น้ำ..." class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <svg class="w-5 h-5 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+          <select id="problem-category" onchange="renderProblems()" class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="all">ทุกหมวดหมู่ปัญหา</option>
+            <option value="สิ่งแวดล้อม">🌿 สิ่งแวดล้อม</option>
+            <option value="สุขภาพ/ผู้สูงอายุ">❤️ สุขภาพ/ผู้สูงอายุ</option>
+            <option value="เกษตรอัจฉริยะ">🌱 เกษตรกรรม</option>
+            <option value="ความปลอดภัย">🛡️ ความปลอดภัย</option>
+          </select>
+          <select id="problem-status" onchange="renderProblems()" class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="all">ทุกสถานะ</option>
+            <option value="open">🟢 รอผู้พิชิต (ยังไม่มีคนทำ)</option>
+            <option value="progress">🟡 กำลังพัฒนา</option>
+            <option value="solved">🔵 มีนวัตกรรมแก้แล้ว</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="problems-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ================= TAB 2: LEARNING HUB ================= -->
+    <section id="tab-learn" class="tab-section hidden fade-in space-y-6">
+      <div>
+        <h2 class="text-2xl font-bold text-slate-900">📚 แหล่งเรียนรู้ของนวัตกร (Innovator Learning Hub)</h2>
+        <p class="text-sm text-slate-500">ชุดความรู้และคู่มือสร้างสรรค์นวัตกรรม สำหรับนักเรียนตั้งแต่ระดับเริ่มต้นจนถึงขั้นสร้างต้นแบบ</p>
+      </div>
+
+      <div class="flex flex-wrap gap-2" id="learn-filters">
+        <button onclick="filterLearn('all', this)" class="learn-pill px-4 py-2 rounded-xl text-sm font-medium bg-blue-600 text-white transition">ทั้งหมด</button>
+        <button onclick="filterLearn('Design Thinking', this)" class="learn-pill px-4 py-2 rounded-xl text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition">💡 Design Thinking</button>
+        <button onclick="filterLearn('IoT & Coding', this)" class="learn-pill px-4 py-2 rounded-xl text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition">🤖 Micro:bit & IoT</button>
+        <button onclick="filterLearn('AI & Digital', this)" class="learn-pill px-4 py-2 rounded-xl text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition">🧠 AI เบื้องต้น</button>
+        <button onclick="filterLearn('Prototyping', this)" class="learn-pill px-4 py-2 rounded-xl text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition">🛠️ ออกแบบ 3D & ต้นแบบ</button>
+      </div>
+
+      <div id="learn-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- ================= TAB 3: SHOWCASE ================= -->
+    <section id="tab-showcase" class="tab-section hidden fade-in space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">🚀 หอแสดงผลงานนักเรียน (Inno-Showcase)</h2>
+          <p class="text-sm text-slate-500">รวมสิ่งประดิษฐ์และนวัตกรรมของนักเรียน ที่สร้างขึ้นเพื่อแก้ปัญหาจริงในชุมชน</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input type="text" id="showcase-search" oninput="renderShowcase()" placeholder="ค้นหาชื่อผลงาน / เทคโนโลยี..." class="bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <button onclick="goToSubmitWork()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium px-4 py-2 rounded-xl shadow-sm transition">
+            + ส่งผลงานเข้าหอแสดง
+          </button>
+        </div>
+      </div>
+
+      <div id="showcase-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- ================= TAB 4: SUBMIT STUDENT WORK PAGE ================= -->
+    <section id="tab-submit-work" class="tab-section hidden fade-in space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold text-emerald-600 uppercase tracking-wider">Inno-Showcase Submission</span>
+          <h2 class="text-2xl font-bold text-slate-900">📤 ส่งผลงานนวัตกรรมนักเรียน</h2>
+          <p class="text-sm text-slate-500">บันทึกเรื่องราวสิ่งประดิษฐ์ของคุณเพื่อนำไปจัดแสดงบนหอแสดงผลงาน PHICHAI INNO-LAB</p>
+        </div>
+        <button onclick="switchTab('showcase')" class="text-sm text-slate-600 hover:text-slate-900 bg-white border border-slate-200 px-4 py-2 rounded-xl self-start">
+          ← กลับไปหน้าผลงาน
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <form onsubmit="handleNewShowcase(event)" class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-5">
+          
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">1. ชื่อผลงานนวัตกรรม *</label>
+            <input type="text" id="sub-title" required oninput="updateProjectPreview()" placeholder="เช่น Smart Flood: เซ็นเซอร์แจ้งเตือนน้ำท่วมฉับพลัน" class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="sm:col-span-2">
+              <label class="block text-sm font-medium text-slate-700 mb-1">2. ชื่อทีม / ผู้พัฒนา & ระดับชั้น *</label>
+              <input type="text" id="sub-team" required oninput="updateProjectPreview()" placeholder="เช่น ทีมนักคิด ม.2/1 (น้องนนท์, น้องมิน)" class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">ปีการศึกษา *</label>
+              <select id="sub-year" onchange="updateProjectPreview()" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <option value="2569">2569</option>
+                <option value="2568">2568</option>
+                <option value="2567">2567</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">3. ผลงานนี้แก้ปัญหาชุมชนเรื่องใด? *</label>
+            <select id="sub-problem" onchange="toggleCustomProblemInput(); updateProjectPreview();" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+            <input type="text" id="sub-custom-problem" oninput="updateProjectPreview()" placeholder="ระบุชื่อปัญหาชุมชนที่ผลงานนี้ช่วยแก้ไข..." class="hidden mt-2 w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <p class="text-[11px] text-emerald-600 mt-1">💡 หากเลือกปัญหาจากธนาคารปัญหา ระบบจะอัปเดตสถานะปัญหานั้นเป็น "มีนวัตกรรมแก้แล้ว" ให้อัตโนมัติ</p>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-2">4. เทคโนโลยี / หมวดหมู่ที่ใช้ (เลือกได้หลายข้อ)</label>
+            <div class="flex flex-wrap gap-2 mb-2" id="sub-tag-pills">
+              <button type="button" onclick="toggleSubTag('Micro:bit', this)" class="tag-pill px-3 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200 transition">#Micro:bit</button>
+              <button type="button" onclick="toggleSubTag('Arduino', this)" class="tag-pill px-3 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200 transition">#Arduino</button>
+              <button type="button" onclick="toggleSubTag('AI Vision', this)" class="tag-pill px-3 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200 transition">#AI Vision</button>
+              <button type="button" onclick="toggleSubTag('IoT', this)" class="tag-pill px-3 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200 transition">#IoT</button>
+              <button type="button" onclick="toggleSubTag('Solar Cell', this)" class="tag-pill px-3 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200 transition">#Solar Cell</button>
+              <button type="button" onclick="toggleSubTag('3D Print', this)" class="tag-pill px-3 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200 transition">#3D Print</button>
+              <button type="button" onclick="toggleSubTag('สิ่งแวดล้อม', this)" class="tag-pill px-3 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200 transition">#สิ่งแวดล้อม</button>
+              <button type="button" onclick="toggleSubTag('เกษตร', this)" class="tag-pill px-3 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200 transition">#เกษตร</button>
+            </div>
+            <input type="text" id="sub-custom-tags" oninput="updateProjectPreview()" placeholder="หรือพิมพ์แท็กเพิ่มเติม คั่นด้วยเครื่องหมายจุลภาค เช่น หุ่นยนต์, รักษ์โลก" class="w-full px-4 py-2 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">5. แนวคิดและหลักการทำงานของสิ่งประดิษฐ์ *</label>
+            <textarea id="sub-concept" rows="3" required oninput="updateProjectPreview()" placeholder="อธิบายว่าผลงานนี้ทำงานอย่างไร ใช้อุปกรณ์หรือเซ็นเซอร์อะไรบ้าง..." class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">6. ผลลัพธ์จากการทดลองใช้จริง *</label>
+            <textarea id="sub-impact" rows="2" required oninput="updateProjectPreview()" placeholder="เช่น นำไปทดลองใช้ที่โรงอาหาร 1 สัปดาห์ พบว่าช่วยลดปัญหาได้..." class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">7. ลิงก์รูปภาพ / วิดีโอสาธิต (ถ้ามี)</label>
+              <input type="url" id="sub-media" placeholder="https://youtube.com/... หรือ Google Drive" class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-2">8. เลือกสีธีมของการ์ดผลงาน</label>
+              <div class="flex items-center gap-2.5 pt-1" id="color-picker-group">
+                <button type="button" onclick="selectSubColor('from-emerald-500 to-teal-700', this)" class="color-dot w-8 h-8 rounded-full bg-gradient-to-br from-emerald-500 to-teal-700 ring-2 ring-offset-2 ring-slate-900"></button>
+                <button type="button" onclick="selectSubColor('from-blue-600 to-indigo-700', this)" class="color-dot w-8 h-8 rounded-full bg-gradient-to-br from-blue-600 to-indigo-700"></button>
+                <button type="button" onclick="selectSubColor('from-rose-500 to-orange-600', this)" class="color-dot w-8 h-8 rounded-full bg-gradient-to-br from-rose-500 to-orange-600"></button>
+                <button type="button" onclick="selectSubColor('from-purple-600 to-pink-600', this)" class="color-dot w-8 h-8 rounded-full bg-gradient-to-br from-purple-600 to-pink-600"></button>
+                <button type="button" onclick="selectSubColor('from-amber-500 to-orange-600', this)" class="color-dot w-8 h-8 rounded-full bg-gradient-to-br from-amber-500 to-orange-600"></button>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3.5 rounded-xl shadow-lg shadow-emerald-600/20 transition text-base">
+            🚀 ส่งผลงานขึ้นหอแสดง PHICHAI INNO-LAB
+          </button>
+        </form>
+
+        <!-- Live Preview Column -->
+        <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">👁️ ตัวอย่างการ์ดผลงานที่จะแสดงบนเว็บ</span>
+            <span class="text-[11px] bg-blue-50 text-blue-600 px-2.5 py-0.5 rounded-full font-medium">Live Preview</span>
+          </div>
+
+          <div id="submit-live-preview" class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-md"></div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs text-amber-800 space-y-1">
+            <p class="font-bold">💡 คำแนะนำเรื่องความปลอดภัย (PDPA):</p>
+            <p>แนะนำให้ใช้ชื่อทีมหรือชื่อเล่น + ระดับชั้น เช่น <em>"ทีมนักคิด (ม.2)"</em> แทนการใส่ชื่อ-นามสกุลจริงบนหน้าเว็บสาธารณะนะครับ</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 5: LOGIN / REGISTER PAGE ================= -->
+    <section id="tab-login" class="tab-section hidden fade-in py-4">
+      <div class="max-w-4xl mx-auto bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden grid grid-cols-1 md:grid-cols-5">
+        
+        <div class="md:col-span-2 bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-900 text-white p-8 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute -bottom-10 -right-10 w-44 h-44 bg-blue-500/20 rounded-full blur-2xl"></div>
+          <div class="relative z-10 space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-xs font-medium text-sky-300">PHICHAI INNO-LAB ID</span>
+            <h2 class="text-2xl font-bold leading-snug">เข้าสู่ระบบเพื่อร่วมสร้างนวัตกรรม</h2>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              เข้าสู่ระบบด้วยอีเมลของคุณเพื่อรับโจทย์ปัญหาชุมชน บันทึกการเรียนรู้ และส่งผลงานเข้าหอแสดง
+            </p>
+          </div>
+
+          <div class="relative z-10 space-y-3 mt-8 pt-6 border-t border-white/10">
+            <p class="text-xs text-slate-400 font-medium">⚡ ทดลองเข้าสู่ระบบด่วน (Demo):</p>
+            <button onclick="quickLogin('student@phichai.ac.th', '123456')" class="w-full text-left bg-white/10 hover:bg-white/20 p-3 rounded-xl text-xs transition flex items-center justify-between">
+              <div>
+                <div class="font-semibold text-white">👨‍🎓 บัญชีนักเรียน (น้องนนท์ ม.2)</div>
+                <div class="text-slate-300">student@phichai.ac.th</div>
+              </div>
+              <span>➔</span>
+            </button>
+            <button onclick="quickLogin('teacher@phichai.ac.th', '123456')" class="w-full text-left bg-white/10 hover:bg-white/20 p-3 rounded-xl text-xs transition flex items-center justify-between">
+              <div>
+                <div class="font-semibold text-white">👩‍🏫 บัญชีคุณครู (ครูพิชัย)</div>
+                <div class="text-slate-300">teacher@phichai.ac.th</div>
+              </div>
+              <span>➔</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 p-8 sm:p-10">
+          <div class="flex bg-slate-100 p-1 rounded-xl mb-6">
+            <button onclick="switchAuthMode('login')" id="auth-tab-login" class="flex-1 py-2 text-sm font-semibold rounded-lg bg-white text-blue-600 shadow-sm transition">เข้าสู่ระบบ (Log in)</button>
+            <button onclick="switchAuthMode('register')" id="auth-tab-register" class="flex-1 py-2 text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition">สมัครสมาชิก</button>
+          </div>
+
+          <form id="form-login" onsubmit="handleLogin(event)" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">อีเมล (E-mail)</label>
+              <div class="relative">
+                <input type="email" id="login-email" required placeholder="name@phichai.ac.th" class="w-full pl-10 pr-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <svg class="w-5 h-5 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">รหัสผ่าน (Password)</label>
+              <div class="relative">
+                <input type="password" id="login-password" required placeholder="กรอกรหัสผ่าน" class="w-full pl-10 pr-12 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <svg class="w-5 h-5 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                <button type="button" onclick="togglePassword('login-password', this)" class="absolute right-3 top-2.5 text-xs text-slate-400 hover:text-slate-600">แสดง</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-xs">
+              <label class="flex items-center gap-2 text-slate-600 cursor-pointer">
+                <input type="checkbox" id="login-remember" checked class="rounded text-blue-600 focus:ring-blue-500">
+                <span>จดจำฉันไว้ในระบบ</span>
+              </label>
+              <button type="button" onclick="showToast('💡 กรุณาติดต่อครูผู้ดูแลห้อง PHICHAI INNO-LAB เพื่อรีเซ็ตรหัสผ่าน')" class="text-blue-600 hover:underline font-medium">ลืมรหัสผ่าน?</button>
+            </div>
+
+            <div id="login-error" class="hidden text-xs text-red-600 bg-red-50 border border-red-200 p-3 rounded-xl"></div>
+
+            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-xl shadow-md shadow-blue-600/20 transition">
+              เข้าสู่ระบบด้วย E-mail
+            </button>
+          </form>
+
+          <form id="form-register" onsubmit="handleRegister(event)" class="space-y-4 hidden">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">ชื่อ / ชื่อเล่น *</label>
+                <input type="text" id="reg-name" required placeholder="เช่น น้องมิน ม.2" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">บทบาท *</label>
+                <select id="reg-role" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  <option value="นักเรียน">👨‍🎓 นักเรียน (Young Innovator)</option>
+                  <option value="คุณครู">👩‍🏫 คุณครูที่ปรึกษา</option>
+                  <option value="ชุมชน">🏘️ คนในชุมชน</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">อีเมล (E-mail) *</label>
+              <input type="email" id="reg-email" required placeholder="example@phichai.ac.th" class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">รหัสผ่าน (6 ตัวขึ้นไป) *</label>
+                <input type="password" id="reg-password" minlength="6" required placeholder="อย่างน้อย 6 ตัวอักษร" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">ยืนยันรหัสผ่าน *</label>
+                <input type="password" id="reg-confirm" minlength="6" required placeholder="กรอกรหัสผ่านอีกครั้ง" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              </div>
+            </div>
+
+            <div id="reg-error" class="hidden text-xs text-red-600 bg-red-50 border border-red-200 p-3 rounded-xl"></div>
+
+            <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-xl shadow-md shadow-emerald-600/20 transition">
+              สร้างบัญชี PHICHAI INNO-LAB
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 text-center text-sm text-slate-500 space-y-1">
+      <p class="font-medium text-slate-700">PHICHAI INNO-LAB — แพลตฟอร์มการเรียนรู้เพื่อพัฒนานักประดิษฐ์รุ่นเยาว์</p>
+      <p class="text-xs font-medium text-slate-600">developer by amonnada warisson</p>
+      <p id="connection-status" class="text-[11px] text-slate-400">โหมดทดลองใช้งาน (ข้อมูลตัวอย่าง + Log in + ส่งผลงาน พร้อมใช้งาน)</p>
+    </div>
+  </footer>
+
+  <!-- ================= MODALS ================= -->
+  <div id="detail-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-8 relative fade-in">
+      <button onclick="closeModal('detail-modal')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">✕</button>
+      <div id="detail-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Submit New Problem Modal -->
+  <div id="submit-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl p-6 sm:p-8 relative fade-in">
+      <button onclick="closeModal('submit-modal')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">✕</button>
+      <h3 class="text-xl font-bold text-slate-900 mb-1">📢 แจ้งปัญหาในชุมชน</h3>
+      <p class="text-sm text-slate-500 mb-5">ส่งต่อปัญหาที่คุณพบ เพื่อให้เหล่านักประดิษฐ์รุ่นเยาว์นำไปคิดค้นวิธีแก้ไข</p>
+      
+      <form onsubmit="handleNewProblem(event)" class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">ชื่อปัญหา *</label>
+          <input type="text" id="new-p-title" required placeholder="เช่น น้ำขังบริเวณทางเดินหน้าอาคารเรียน" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-orange-500 focus:outline-none">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">หมวดหมู่ *</label>
+            <select id="new-p-cat" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm">
+              <option value="สิ่งแวดล้อม">สิ่งแวดล้อม</option>
+              <option value="สุขภาพ/ผู้สูงอายุ">สุขภาพ/ผู้สูงอายุ</option>
+              <option value="เกษตรอัจฉริยะ">เกษตรอัจฉริยะ</option>
+              <option value="ความปลอดภัย">ความปลอดภัย</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">พื้นที่ที่พบ *</label>
+            <input type="text" id="new-p-loc" required placeholder="เช่น ชุมชนตลาด / โรงเรียน" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm">
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">รายละเอียดและผลกระทบ *</label>
+          <textarea id="new-p-desc" rows="3" required placeholder="อธิบายว่าปัญหานี้เกิดขึ้นเมื่อไหร่ และส่งผลกระทบกับใครบ้าง..." class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-orange-500 focus:outline-none"></textarea>
+        </div>
+        <button type="submit" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-medium py-3 rounded-xl shadow-md transition">
+          ส่งข้อมูลเข้าธนาคารปัญหา
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl text-sm font-medium flex items-center gap-2 fade-in">
+    <span id="toast-msg"></span>
+  </div>
+
+  <script>
+    // ================= 1. ตั้งค่าลิงก์ GOOGLE SHEETS =================
+    const API_URL = "วางลิงก์_WEB_APP_URL_ของคุณที่นี่";
+
+    // ================= 2. ฐานข้อมูลจำลอง & ผู้ใช้งานเริ่มต้น =================
+    let users = [
+      { email: "student@phichai.ac.th", passwordHash: simpleHash("123456"), name: "น้องนนท์ ม.2", role: "นักเรียน" },
+      { email: "teacher@phichai.ac.th", passwordHash: simpleHash("123456"), name: "ครูพิชัย", role: "คุณครู" }
+    ];
+    let currentUser = null;
+    let pendingTabAfterLogin = null;
+
+    let problems = [
+      { id: 1, title: "ขยะพลาสติกและเศษใบไม้ล้นถังในโรงเรียนช่วงบ่าย", category: "สิ่งแวดล้อม", location: "โรงอาหารและลานกิจกรรม", status: "solved", urgency: "สูง", desc: "หลังพักกลางวันมักมีขวดน้ำพลาสติกล้นถัง และนักเรียนบางส่วนแยกขยะไม่ถูกประเภท ทำให้แม่บ้านจัดการยาก", affected: "นักเรียนและเจ้าหน้าที่ดูแลความสะอาด", recommendedLearnId: 2, challengeCount: 3 },
+      { id: 2, title: "ผู้สูงอายุที่อยู่บ้านลำพังมักลืมรับประทานยาตามเวลา", category: "สุขภาพ/ผู้สูงอายุ", location: "ชุมชนใกล้โรงเรียน (ต.ในเมือง)", status: "solved", urgency: "สูงมาก", desc: "ผู้สูงอายุหลายท่านอาศัยอยู่คนเดียวช่วงกลางวันเพราะลูกหลานไปทำงาน ทำให้กินยาไม่ตรงเวลาหรือกินซ้ำซ้อน", affected: "ผู้สูงอายุโรคเรื้อรังและครอบครัว", recommendedLearnId: 2, challengeCount: 2 },
+      { id: 3, title: "แปลงผักเกษตรพอเพียงขาดน้ำในช่วงวันหยุดเสาร์-อาทิตย์", category: "เกษตรอัจฉริยะ", location: "แปลงเกษตรโรงเรียน", status: "progress", urgency: "ปานกลาง", desc: "ช่วงวันหยุดยาวไม่มีคนมารดน้ำผัก ทำให้ต้นกล้าเหี่ยวเฉาและผลผลิตลดลง โดยเฉพาะช่วงฤดูแล้ง", affected: "กลุ่มเกษตรนักเรียนและโรงอาหาร", recommendedLearnId: 2, challengeCount: 1 },
+      { id: 4, title: "จุดอับสายตาบริเวณทางม้าลายหน้าโรงเรียนช่วงเช้า", category: "ความปลอดภัย", location: "ประตูหน้าโรงเรียน", status: "open", urgency: "สูงมาก", desc: "ช่วง 07.30 น. มีรถจอดส่งนักเรียนหนาแน่น บดบังทัศนวิสัยของผู้ขับขี่ที่กำลังวิ่งผ่านทางม้าลาย", affected: "นักเรียนที่เดินข้ามถนนและผู้ปกครอง", recommendedLearnId: 3, challengeCount: 0 }
+    ];
+
+    let learningModules = [
+      { id: 1, title: "Design Thinking 101: เปลี่ยนเรื่องบ่นในชุมชนให้เป็นนวัตกรรม", category: "Design Thinking", level: "เริ่มต้น", duration: "20 นาที", color: "from-amber-500 to-orange-600", icon: "💡", summary: "เรียนรู้วิธีการลงพื้นที่สัมภาษณ์คนในชุมชน การจับประเด็นปัญหาที่แท้จริง และการระดมสมองหาไอเดียแปลกใหม่", steps: ["1. Empathize: วิธีตั้งคำถามสัมภาษณ์", "2. Define: สรุป Pain Point ให้ชัด", "3. Ideate: เทคนิค Crazy 8s", "4. Prototype: สร้างแบบจำลองอย่างง่าย"] },
+      { id: 2, title: "เริ่มต้นสร้างอุปกรณ์อัจฉริยะด้วย Micro:bit & เซ็นเซอร์", category: "IoT & Coding", level: "เริ่มต้น - กลาง", duration: "35 นาที", color: "from-blue-600 to-indigo-600", icon: "🤖", summary: "สอนต่อวงจรและเขียนโค้ดแบบลากวางเพื่ออ่านค่าเซ็นเซอร์ความชื้น เซ็นเซอร์วัดระยะ และสั่งงานเสียงแจ้งเตือน", steps: ["1. รู้จักบอร์ด Micro:bit", "2. ใช้ Ultrasonic Sensor วัดระยะ", "3. ใช้ Soil Moisture Sensor วัดความชื้นดิน", "4. เชื่อมต่อ Servo Motor เปิด-ปิดกลไก"] },
+      { id: 3, title: "สร้าง AI แยกภาพและตรวจจับความเสี่ยงด้วย Teachable Machine", category: "AI & Digital", level: "กลาง", duration: "25 นาที", color: "from-purple-600 to-pink-600", icon: "🧠", summary: "ฝึกสอนโมเดล AI ด้วยตัวเองโดยไม่ต้องเขียนโค้ดซับซ้อน เช่น AI แยกขวดพลาสติก หรือ AI แจ้งเตือนรถในจุดอับสายตา", steps: ["1. เตรียมชุดภาพถ่าย Dataset", "2. เทรนโมเดลผ่านเว็บ Teachable Machine", "3. ทดสอบผ่านกล้องเว็บแคม", "4. นำโมเดลไปเชื่อมต่อกับเว็บหรือบอร์ด"] },
+      { id: 4, title: "ออกแบบชิ้นงานต้นแบบ 3 มิติด้วย Tinkercad", category: "Prototyping", level: "เริ่มต้น", duration: "30 นาที", color: "from-emerald-500 to-teal-600", icon: "🛠️", summary: "พื้นฐานการออกแบบกล่องใส่แผงวงจรและชิ้นส่วนเครื่องกล 3 มิติ เพื่อนำไปพิมพ์ด้วยเครื่องพิมพ์ 3D Printer", steps: ["1. พื้นฐานรูปทรงเรขาคณิต", "2. การเจาะรูและเว้นช่องสายไฟ", "3. การวัดขนาดจริง", "4. ส่งออกไฟล์ .STL เพื่อพิมพ์ 3D"] }
+    ];
+
+    let showcases = [
+      { id: 1, title: "Smart Bin: ถังขยะแยกประเภทอัจฉริยะแจ้งเตือนเต็ม", team: "ทีม Eco-Maker (นักเรียนชั้น ม.2)", year: "2569", problemId: 1, problemTitle: "ขยะพลาสติกและเศษใบไม้ล้นถังในโรงเรียน", tags: ["Micro:bit", "AI Vision", "สิ่งแวดล้อม"], color: "from-emerald-500 to-teal-700", likes: 42, concept: "ใช้กล้องเว็บแคมร่วมกับ AI ตรวจจับขวดพลาสติกและเปิดฝาถังให้ถูกช่องอัตโนมัติ พร้อม Ultrasonic วัดระดับขยะส่งแจ้งเตือนแม่บ้านเมื่อใกล้เต็ม", impact: "ทดลองตั้งหน้าโรงอาหาร 2 สัปดาห์ ช่วยลดการทิ้งขยะผิดประเภทได้กว่า 75%", mediaUrl: "" },
+      { id: 2, title: "CareElder: กล่องยาอัจฉริยะเตือนกินยาสำหรับผู้สูงอายุ", team: "ทีมห่วงใยรัก (นักเรียนชั้น ม.3)", year: "2568", problemId: 2, problemTitle: "ผู้สูงอายุที่อยู่บ้านลำพังมักลืมรับประทานยา", tags: ["IoT", "Buzzer", "ผู้สูงอายุ"], color: "from-rose-500 to-orange-600", likes: 58, concept: "กล่องยาแบ่งช่องเช้า-กลางวัน-เย็น มีไฟ LED กระพริบและเสียงเรียกเมื่อถึงเวลา หากยังไม่หยิบยาภายใน 15 นาที ระบบจะส่งแจ้งเตือนไปยังมือถือลูกหลาน", impact: "นำไปมอบให้ผู้สูงอายุในชุมชนทดลองใช้ 3 ครัวเรือน ผู้ใช้งานพึงพอใจมาก", mediaUrl: "" },
+      { id: 3, title: "Solar Smart Farm: ระบบรดน้ำผักอัตโนมัติพลังงานแสงอาทิตย์", team: "ทีมเกษตรยุคใหม่ (นักเรียนชั้น ม.1)", year: "2568", problemId: 3, problemTitle: "แปลงผักขาดน้ำช่วงวันหยุดเสาร์-อาทิตย์", tags: ["Solar Cell", "Sensor", "เกษตร"], color: "from-lime-500 to-green-700", likes: 31, concept: "ใช้เซ็นเซอร์วัดความชื้นในดินควบคุมปั๊มน้ำขนาดเล็กโดยใช้ไฟจากแผงโซลาร์เซลล์ ไม่ต้องเดินสายไฟไปยังแปลงผัก", impact: "ต้นผักเจริญเติบโตสม่ำเสมอแม้ในช่วงปิดเทอมสั้น", mediaUrl: "" }
+    ];
+
+    let activeLearnFilter = 'all';
+    let selectedSubTags = [];
+    let selectedSubColor = 'from-emerald-500 to-teal-700';
+
+    // ================= 3. HELPERS =================
+    function esc(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function simpleHash(str) {
+      let hash = 5381;
+      for (let i = 0; i < str.length; i++) hash = ((hash << 5) + hash) + str.charCodeAt(i);
+      return "h_" + (hash >>> 0).toString(16);
+    }
+
+    function safeStorageGet(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+    function safeStorageSet(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+    function safeStorageRemove(key) { try { localStorage.removeItem(key); } catch (e) {} }
+
+    // ================= 4. ระบบ AUTHENTICATION =================
+    function initAuth() {
+      const savedUser = safeStorageGet('phichai_user');
+      const savedUsersList = safeStorageGet('phichai_users_list');
+      if (savedUsersList) { try { users = JSON.parse(savedUsersList); } catch(e) {} }
+      if (savedUser) { try { currentUser = JSON.parse(savedUser); } catch(e) {} }
+      renderAuthNav();
+    }
+
+    function renderAuthNav() {
+      const container = document.getElementById('auth-nav-area');
+      if (!currentUser) {
+        container.innerHTML = `
+          <button onclick="switchTab('login')" class="bg-slate-900 hover:bg-blue-600 text-white text-xs sm:text-sm font-medium px-3 sm:px-4 py-2 rounded-xl transition flex items-center gap-1.5">
+            <span>🔐 เข้าสู่ระบบ</span>
+          </button>
+        `;
+      } else {
+        const initial = currentUser.name ? currentUser.name.charAt(0) : 'U';
+        container.innerHTML = `
+          <div class="flex items-center gap-2 bg-slate-100 pl-1.5 pr-2.5 py-1 rounded-xl border border-slate-200">
+            <div class="w-7 h-7 rounded-lg bg-blue-600 text-white text-xs font-bold flex items-center justify-center">${esc(initial)}</div>
+            <div class="hidden sm:block text-left leading-tight">
+              <div class="text-xs font-semibold text-slate-800">${esc(currentUser.name)}</div>
+              <div class="text-[10px] text-slate-500">${esc(currentUser.role)}</div>
+            </div>
+            <button onclick="handleLogout()" title="ออกจากระบบ" class="ml-1 text-xs text-red-500 hover:text-red-700 font-medium px-1.5 py-0.5 rounded hover:bg-red-50">ออก</button>
+          </div>
+        `;
+      }
+    }
+
+    function switchAuthMode(mode) {
+      const loginForm = document.getElementById('form-login');
+      const regForm = document.getElementById('form-register');
+      const tabLogin = document.getElementById('auth-tab-login');
+      const tabReg = document.getElementById('auth-tab-register');
+      document.getElementById('login-error').classList.add('hidden');
+      document.getElementById('reg-error').classList.add('hidden');
+
+      if (mode === 'login') {
+        loginForm.classList.remove('hidden');
+        regForm.classList.add('hidden');
+        tabLogin.classList.add('bg-white', 'text-blue-600', 'shadow-sm');
+        tabLogin.classList.remove('text-slate-600');
+        tabReg.classList.remove('bg-white', 'text-blue-600', 'shadow-sm');
+        tabReg.classList.add('text-slate-600');
+      } else {
+        loginForm.classList.add('hidden');
+        regForm.classList.remove('hidden');
+        tabReg.classList.add('bg-white', 'text-blue-600', 'shadow-sm');
+        tabReg.classList.remove('text-slate-600');
+        tabLogin.classList.remove('bg-white', 'text-blue-600', 'shadow-sm');
+        tabLogin.classList.add('text-slate-600');
+      }
+    }
+
+    function togglePassword(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (input.type === 'password') { input.type = 'text'; btn.innerText = 'ซ่อน'; }
+      else { input.type = 'password'; btn.innerText = 'แสดง'; }
+    }
+
+    function quickLogin(email, pass) {
+      document.getElementById('login-email').value = email;
+      document.getElementById('login-password').value = pass;
+      switchAuthMode('login');
+      handleLogin({ preventDefault: () => {} });
+    }
+
+    function afterAuthSuccess() {
+      renderAuthNav();
+      if (pendingTabAfterLogin === 'submit-work') {
+        pendingTabAfterLogin = null;
+        goToSubmitWork();
+      } else {
+        switchTab('home');
+      }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const pass = document.getElementById('login-password').value;
+      const remember = document.getElementById('login-remember').checked;
+      const errBox = document.getElementById('login-error');
+      errBox.classList.add('hidden');
+
+      const hash = simpleHash(pass);
+      const found = users.find(u => u.email.toLowerCase() === email && u.passwordHash === hash);
+
+      if (!found) {
+        errBox.innerText = "❌ อีเมลหรือรหัสผ่านไม่ถูกต้อง (หรือลองกดปุ่มเข้าสู่ระบบด่วนทางด้านซ้าย)";
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      currentUser = { email: found.email, name: found.name, role: found.role };
+      if (remember) safeStorageSet('phichai_user', JSON.stringify(currentUser));
+      showToast(`👋 ยินดีต้อนรับ "${currentUser.name}" เข้าสู่ PHICHAI INNO-LAB`);
+      afterAuthSuccess();
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const role = document.getElementById('reg-role').value;
+      const email = document.getElementById('reg-email').value.trim().toLowerCase();
+      const pass = document.getElementById('reg-password').value;
+      const confirm = document.getElementById('reg-confirm').value;
+      const errBox = document.getElementById('reg-error');
+      errBox.classList.add('hidden');
+
+      if (pass !== confirm) {
+        errBox.innerText = "❌ รหัสผ่านทั้งสองช่องไม่ตรงกัน";
+        errBox.classList.remove('hidden');
+        return;
+      }
+      if (users.some(u => u.email.toLowerCase() === email)) {
+        errBox.innerText = "❌ อีเมลนี้ถูกใช้งานแล้ว กรุณาเข้าสู่ระบบ";
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      const newUser = { email, passwordHash: simpleHash(pass), name, role };
+      users.push(newUser);
+      safeStorageSet('phichai_users_list', JSON.stringify(users));
+
+      currentUser = { email, name, role };
+      safeStorageSet('phichai_user', JSON.stringify(currentUser));
+
+      if (isSheetsConnected()) postToSheets({ action: 'registerUser', data: newUser });
+
+      e.target.reset();
+      showToast(`🎉 สมัครสมาชิกสำเร็จ! ยินดีต้อนรับ "${name}"`);
+      afterAuthSuccess();
+    }
+
+    function handleLogout() {
+      currentUser = null;
+      safeStorageRemove('phichai_user');
+      renderAuthNav();
+      switchTab('home');
+      showToast("👋 ออกจากระบบเรียบร้อยแล้ว");
+    }
+
+    // ================= 5. เชื่อมต่อ GOOGLE SHEETS =================
+    const isSheetsConnected = () => API_URL && API_URL.startsWith("https://");
+
+    async function loadDataFromSheets() {
+      if (!isSheetsConnected()) return;
+      document.getElementById('connection-status').innerText = "⏳ กำลังซิงค์ข้อมูลกับ Google Sheets...";
+      try {
+        const res = await fetch(API_URL);
+        const json = await res.json();
+        if (json.status === 'success') {
+          problems = json.problems.map(p => ({
+            ...p, id: Number(p.id), recommendedLearnId: Number(p.recommendedLearnId) || 1, challengeCount: Number(p.challengeCount) || 0
+          })).reverse();
+          learningModules = json.learning.map(l => ({
+            ...l, id: Number(l.id), steps: typeof l.steps === 'string' ? l.steps.split('|').map(s => s.trim()) : []
+          }));
+          showcases = json.showcases.map(s => ({
+            ...s, id: Number(s.id), problemId: Number(s.problemId), likes: Number(s.likes) || 0, tags: typeof s.tags === 'string' ? s.tags.split(',').map(t => t.trim()).filter(Boolean) : []
+          })).reverse();
+          if (json.users && json.users.length > 0) users = json.users;
+          renderAll();
+          document.getElementById('connection-status').innerText = "🟢 เชื่อมต่อฐานข้อมูล Google Sheets แล้ว";
+        }
+      } catch (err) {
+        console.error(err);
+        document.getElementById('connection-status').innerText = "⚠️ เชื่อมต่อ Google Sheets ไม่สำเร็จ (กำลังแสดงข้อมูลสำรอง)";
+      }
+    }
+
+    async function postToSheets(payload) {
+      if (!isSheetsConnected()) return;
+      try {
+        await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+      } catch (err) { console.error("Save error:", err); }
+    }
+
+    // ================= 6. NAVIGATION & TABS =================
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-white', 'text-blue-600', 'shadow-sm');
+        btn.classList.add('text-slate-600', 'hover:text-slate-900');
+      });
+      const activeNav = document.getElementById(`nav-${tabName}`);
+      if(activeNav) {
+        activeNav.classList.add('bg-white', 'text-blue-600', 'shadow-sm');
+        activeNav.classList.remove('text-slate-600');
+      }
+
+      document.querySelectorAll('.mnav-btn').forEach(btn => {
+        btn.classList.remove('bg-blue-600', 'text-white');
+        btn.classList.add('bg-slate-100', 'text-slate-700');
+      });
+      const activeMNav = document.getElementById(`mnav-${tabName}`);
+      if(activeMNav) {
+        activeMNav.classList.add('bg-blue-600', 'text-white');
+        activeMNav.classList.remove('bg-slate-100', 'text-slate-700');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ================= 7. หน้าส่งผลงานนักเรียน (SUBMIT WORK) =================
+    function goToSubmitWork(preselectProblemId = null) {
+      if (!currentUser) {
+        pendingTabAfterLogin = 'submit-work';
+        switchTab('login');
+        showToast("🔐 กรุณาเข้าสู่ระบบด้วย E-mail ก่อนส่งผลงานนักเรียนนะครับ");
+        return;
+      }
+
+      populateSubmitProblemSelect(preselectProblemId);
+      const teamInput = document.getElementById('sub-team');
+      if (!teamInput.value && currentUser) {
+        teamInput.value = `${currentUser.name} (${currentUser.role})`;
+      }
+      switchTab('submit-work');
+      updateProjectPreview();
+    }
+
+    function populateSubmitProblemSelect(preselectId = null) {
+      const sel = document.getElementById('sub-problem');
+      sel.innerHTML = problems.map(p => 
+        `<option value="${p.id}">[${esc(p.category)}] ${esc(p.title)}</option>`
+      ).join('') + `<option value="custom">✏️ อื่นๆ (ระบุชื่อปัญหาด้วยตนเอง)</option>`;
+
+      if (preselectId) sel.value = String(preselectId);
+      toggleCustomProblemInput();
+    }
+
+    function toggleCustomProblemInput() {
+      const sel = document.getElementById('sub-problem');
+      const customInput = document.getElementById('sub-custom-problem');
+      if (sel.value === 'custom') {
+        customInput.classList.remove('hidden');
+        customInput.required = true;
+      } else {
+        customInput.classList.add('hidden');
+        customInput.required = false;
+      }
+    }
+
+    function toggleSubTag(tag, btnEl) {
+      const idx = selectedSubTags.indexOf(tag);
+      if (idx === -1) {
+        selectedSubTags.push(tag);
+        btnEl.classList.remove('bg-slate-100', 'text-slate-700', 'border-slate-200');
+        btnEl.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+      } else {
+        selectedSubTags.splice(idx, 1);
+        btnEl.classList.add('bg-slate-100', 'text-slate-700', 'border-slate-200');
+        btnEl.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-600');
+      }
+      updateProjectPreview();
+    }
+
+    function selectSubColor(gradientClass, dotEl) {
+      selectedSubColor = gradientClass;
+      document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('ring-2', 'ring-offset-2', 'ring-slate-900'));
+      dotEl.classList.add('ring-2', 'ring-offset-2', 'ring-slate-900');
+      updateProjectPreview();
+    }
+
+    function getCombinedSubTags() {
+      const customRaw = document.getElementById('sub-custom-tags').value;
+      const customTags = customRaw.split(',').map(t => t.trim()).filter(Boolean);
+      const all = [...new Set([...selectedSubTags, ...customTags])];
+      return all.length > 0 ? all : ['นวัตกรรมนักเรียน'];
+    }
+
+    function getSelectedProblemInfo() {
+      const selVal = document.getElementById('sub-problem').value;
+      if (selVal === 'custom') {
+        const customText = document.getElementById('sub-custom-problem').value.trim();
+        return { problemId: 0, problemTitle: customText || 'แก้ปัญหาในโรงเรียนและชุมชน' };
+      }
+      const found = problems.find(p => String(p.id) === String(selVal));
+      return found ? { problemId: found.id, problemTitle: found.title } : { problemId: 0, problemTitle: 'แก้ปัญหาในชุมชน' };
+    }
+
+    function updateProjectPreview() {
+      const title = document.getElementById('sub-title').value.trim() || "ชื่อผลงานนวัตกรรมของคุณ";
+      const team = document.getElementById('sub-team').value.trim() || "ทีมนักประดิษฐ์ PHICHAI INNO-LAB";
+      const year = document.getElementById('sub-year').value;
+      const concept = document.getElementById('sub-concept').value.trim() || "คำอธิบายแนวคิดและหลักการทำงานของสิ่งประดิษฐ์จะแสดงที่นี่...";
+      const prob = getSelectedProblemInfo();
+      const tags = getCombinedSubTags();
+
+      document.getElementById('submit-live-preview').innerHTML = `
+        <div class="h-32 bg-gradient-to-br ${selectedSubColor} p-5 text-white flex flex-col justify-between transition-all">
+          <div class="flex justify-between items-center">
+            <span class="text-xs bg-black/20 px-2.5 py-1 rounded-lg">ปีการศึกษา ${esc(year)}</span>
+            <span class="text-xs bg-white/20 px-2.5 py-1 rounded-lg">❤️ 0</span>
+          </div>
+          <h3 class="font-bold text-lg leading-snug line-clamp-2">${esc(title)}</h3>
+        </div>
+        <div class="p-5 space-y-3">
+          <p class="text-xs font-medium text-slate-500">👥 ผู้พัฒนา: ${esc(team)}</p>
+          <div class="bg-orange-50 border border-orange-100 rounded-xl p-2.5 text-xs text-orange-800">
+            <strong>🎯 แก้ปัญหาชุมชน:</strong> ${esc(prob.problemTitle)}
+          </div>
+          <p class="text-sm text-slate-600 line-clamp-2">${esc(concept)}</p>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            ${tags.map(t => `<span class="text-[11px] px-2.5 py-0.5 bg-slate-100 text-slate-600 rounded-md font-medium">#${esc(t)}</span>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    async function handleNewShowcase(e) {
+      e.preventDefault();
+      const prob = getSelectedProblemInfo();
+      const newShowcase = {
+        id: Date.now(),
+        title: document.getElementById('sub-title').value.trim(),
+        team: document.getElementById('sub-team').value.trim(),
+        year: document.getElementById('sub-year').value,
+        problemId: prob.problemId,
+        problemTitle: prob.problemTitle,
+        tags: getCombinedSubTags(),
+        color: selectedSubColor,
+        likes: 0,
+        concept: document.getElementById('sub-concept').value.trim(),
+        impact: document.getElementById('sub-impact').value.trim(),
+        mediaUrl: document.getElementById('sub-media').value.trim()
+      };
+
+      showcases.unshift(newShowcase);
+
+      if (prob.problemId > 0) {
+        const linkedProblem = problems.find(p => p.id === prob.problemId);
+        if (linkedProblem) linkedProblem.status = 'solved';
+      }
+
+      e.target.reset();
+      selectedSubTags = [];
+      document.querySelectorAll('.tag-pill').forEach(btn => {
+        btn.classList.add('bg-slate-100', 'text-slate-700', 'border-slate-200');
+        btn.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-600');
+      });
+
+      renderAll();
+      switchTab('showcase');
+
+      if (isSheetsConnected()) {
+        showToast("⏳ กำลังบันทึกผลงานนักเรียนลง Google Sheets...");
+        await postToSheets({ action: 'addShowcase', data: newShowcase });
+        showToast("🎉 ส่งผลงานขึ้นหอแสดงและบันทึกลง Google Sheets เรียบร้อย!");
+      } else {
+        showToast("🎉 ส่งผลงานขึ้นหอแสดง PHICHAI INNO-LAB เรียบร้อย!");
+      }
+    }
+
+    // ================= 8. RENDER FUNCTIONS =================
+    function updateStats() {
+      document.getElementById('stat-problems').innerText = problems.length;
+      document.getElementById('stat-showcases').innerText = showcases.length;
+      document.getElementById('stat-lessons').innerText = learningModules.length;
+    }
+
+    function getStatusBadge(status) {
+      if (status === 'open') return `<span class="px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-700">🟢 รอผู้พิชิต</span>`;
+      if (status === 'progress') return `<span class="px-2.5 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-700">🟡 กำลังพัฒนา</span>`;
+      return `<span class="px-2.5 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-700">🔵 มีนวัตกรรมแก้แล้ว</span>`;
+    }
+
+    function renderProblems() {
+      const search = document.getElementById('problem-search').value.toLowerCase();
+      const cat = document.getElementById('problem-category').value;
+      const status = document.getElementById('problem-status').value;
+
+      const filtered = problems.filter(p => {
+        const matchSearch = String(p.title).toLowerCase().includes(search) || String(p.desc).toLowerCase().includes(search) || String(p.location).toLowerCase().includes(search);
+        const matchCat = cat === 'all' || p.category === cat;
+        const matchStatus = status === 'all' || p.status === status;
+        return matchSearch && matchCat && matchStatus;
+      });
+
+      const grid = document.getElementById('problems-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400">ไม่พบปัญหาที่ตรงกับคำค้นหา</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between hover:shadow-md transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">${esc(p.category)}</span>
+              ${getStatusBadge(p.status)}
+            </div>
+            <h3 class="font-bold text-slate-900 text-base mb-2 leading-snug">${esc(p.title)}</h3>
+            <p class="text-xs text-slate-500 mb-3 flex items-center gap-1">📍 ${esc(p.location)}</p>
+            <p class="text-sm text-slate-600 line-clamp-3 mb-4">${esc(p.desc)}</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs text-slate-400">ทีมที่รับโจทย์: <strong>${p.challengeCount}</strong> ทีม</span>
+            <button onclick="openProblemDetail(${p.id})" class="text-sm font-medium text-blue-600 hover:text-blue-700">ดูรายละเอียด ➔</button>
+          </div>
+        </div>
+      `).join('');
+      updateStats();
+    }
+
+    function openProblemDetail(id) {
+      const p = problems.find(x => x.id === id);
+      if (!p) return;
+      const lesson = learningModules.find(l => l.id === p.recommendedLearnId) || learningModules[0];
+      const relatedShowcase = showcases.find(s => s.problemId === p.id);
+
+      document.getElementById('detail-modal-content').innerHTML = `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-medium px-3 py-1 rounded-lg bg-slate-100 text-slate-700">${esc(p.category)}</span>
+            ${getStatusBadge(p.status)}
+            <span class="text-xs px-2.5 py-1 rounded-lg bg-red-50 text-red-600 font-medium">ความเร่งด่วน: ${esc(p.urgency)}</span>
+          </div>
+          <h2 class="text-2xl font-bold text-slate-900">${esc(p.title)}</h2>
+          <p class="text-sm text-slate-500">📍 พื้นที่ที่พบ: <strong>${esc(p.location)}</strong> • ผู้ได้รับผลกระทบ: <strong>${esc(p.affected)}</strong></p>
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <h4 class="text-xs font-bold text-slate-400 uppercase mb-1">รายละเอียดปัญหา</h4>
+            <p class="text-sm text-slate-700 leading-relaxed">${esc(p.desc)}</p>
+          </div>
+          ${lesson ? `
+            <div class="bg-blue-50 p-4 rounded-2xl border border-blue-100 flex items-center justify-between gap-4">
+              <div>
+                <p class="text-xs font-bold text-blue-600">📚 บทเรียนแนะนำสำหรับแก้โจทย์นี้</p>
+                <p class="text-sm font-medium text-slate-800">${esc(lesson.title)}</p>
+              </div>
+              <button onclick="closeModal('detail-modal'); switchTab('learn'); openLearnDetail(${lesson.id})" class="shrink-0 bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium px-3.5 py-2 rounded-xl">เรียนเลย</button>
+            </div>
+          ` : ''}
+          ${relatedShowcase ? `
+            <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-100 flex items-center justify-between gap-4">
+              <div>
+                <p class="text-xs font-bold text-emerald-700">🚀 นวัตกรรมที่สร้างเพื่อแก้ปัญหานี้แล้ว</p>
+                <p class="text-sm font-medium text-slate-800">${esc(relatedShowcase.title)}</p>
+              </div>
+              <button onclick="closeModal('detail-modal'); switchTab('showcase'); openShowcaseDetail(${relatedShowcase.id})" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium px-3.5 py-2 rounded-xl">ดูผลงาน</button>
+            </div>
+          ` : ''}
+          <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button onclick="acceptChallenge(${p.id})" class="bg-orange-500 hover:bg-orange-600 text-white font-medium py-3 rounded-xl shadow-md transition text-sm">
+              🙋‍♂️ รับโจทย์นี้ไปพัฒนา
+            </button>
+            <button onclick="closeModal('detail-modal'); goToSubmitWork(${p.id})" class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-3 rounded-xl shadow-md transition text-sm">
+              🚀 ส่งผลงานแก้โจทย์นี้
+            </button>
+          </div>
+        </div>
+      `;
+      openModal('detail-modal');
+    }
+
+    function acceptChallenge(id) {
+      if (!currentUser) {
+        closeModal('detail-modal');
+        switchTab('login');
+        showToast("🔐 กรุณาเข้าสู่ระบบด้วย E-mail ก่อนกดรับโจทย์นะครับ");
+        return;
+      }
+      const p = problems.find(x => x.id === id);
+      p.challengeCount += 1;
+      if (p.status === 'open') p.status = 'progress';
+      renderProblems();
+      closeModal('detail-modal');
+      showToast(`🎉 "${currentUser.name}" รับโจทย์ "${p.title}" สำเร็จ!`);
+      postToSheets({ action: 'acceptChallenge', id: id, userEmail: currentUser.email });
+    }
+
+    function filterLearn(category, btnEl) {
+      activeLearnFilter = category;
+      document.querySelectorAll('.learn-pill').forEach(btn => {
+        btn.classList.remove('bg-blue-600', 'text-white');
+        btn.classList.add('bg-white', 'border', 'border-slate-200', 'text-slate-700');
+      });
+      if (btnEl) {
+        btnEl.classList.add('bg-blue-600', 'text-white');
+        btnEl.classList.remove('bg-white', 'border', 'border-slate-200', 'text-slate-700');
+      }
+      renderLearning();
+    }
+
+    function renderLearning() {
+      const filtered = activeLearnFilter === 'all' 
+        ? learningModules 
+        : learningModules.filter(m => m.category === activeLearnFilter);
+
+      document.getElementById('learn-grid').innerHTML = filtered.map(m => `
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-md transition flex flex-col">
+          <div class="h-28 bg-gradient-to-r ${m.color} p-5 flex items-center justify-between text-white">
+            <div>
+              <span class="text-xs font-medium bg-white/20 px-2.5 py-1 rounded-lg">${esc(m.category)}</span>
+              <div class="text-xs mt-2 opacity-90">⏱️ ${esc(m.duration)} • ระดับ: ${esc(m.level)}</div>
+            </div>
+            <div class="text-4xl">${m.icon}</div>
+          </div>
+          <div class="p-5 flex-grow flex flex-col justify-between">
+            <div>
+              <h3 class="font-bold text-slate-900 text-lg mb-2">${esc(m.title)}</h3>
+              <p class="text-sm text-slate-600 mb-4">${esc(m.summary)}</p>
+            </div>
+            <button onclick="openLearnDetail(${m.id})" class="w-full bg-slate-100 hover:bg-blue-600 hover:text-white text-slate-800 font-medium py-2.5 rounded-xl text-sm transition">
+              เปิดดูเนื้อหาบทเรียน
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openLearnDetail(id) {
+      const m = learningModules.find(x => x.id === id);
+      if (!m) return;
+      document.getElementById('detail-modal-content').innerHTML = `
+        <div class="space-y-4">
+          <div class="rounded-2xl bg-gradient-to-r ${m.color} p-6 text-white flex items-center justify-between">
+            <div>
+              <span class="text-xs bg-white/20 px-2.5 py-1 rounded-lg">${esc(m.category)}</span>
+              <h2 class="text-xl sm:text-2xl font-bold mt-2">${esc(m.title)}</h2>
+              <p class="text-xs mt-1 opacity-90">⏱️ เวลาเรียนรู้ ${esc(m.duration)} • ระดับ ${esc(m.level)}</p>
+            </div>
+            <span class="text-5xl hidden sm:block">${m.icon}</span>
+          </div>
+          <p class="text-sm text-slate-700">${esc(m.summary)}</p>
+          <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200">
+            <h4 class="font-bold text-slate-900 text-sm mb-3">📌 หัวข้อการเรียนรู้ในบทนี้:</h4>
+            <ul class="space-y-2.5">
+              ${m.steps.map(s => `<li class="text-sm text-slate-700 flex items-start gap-2"><span class="text-blue-600 font-bold">✓</span> ${esc(s)}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      `;
+      openModal('detail-modal');
+    }
+
+    function renderShowcase() {
+      const search = document.getElementById('showcase-search').value.toLowerCase();
+      const filtered = showcases.filter(s => 
+        String(s.title).toLowerCase().includes(search) || 
+        String(s.team).toLowerCase().includes(search) || 
+        s.tags.some(t => t.toLowerCase().includes(search))
+      );
+
+      document.getElementById('showcase-grid').innerHTML = filtered.map(s => `
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-lg transition flex flex-col justify-between">
+          <div>
+            <div class="h-32 bg-gradient-to-br ${s.color} p-5 text-white flex flex-col justify-between">
+              <div class="flex justify-between items-center">
+                <span class="text-xs bg-black/20 px-2.5 py-1 rounded-lg">ปีการศึกษา ${esc(s.year)}</span>
+                <span class="text-xs bg-white/20 px-2.5 py-1 rounded-lg">❤️ ${s.likes}</span>
+              </div>
+              <h3 class="font-bold text-lg leading-snug line-clamp-2">${esc(s.title)}</h3>
+            </div>
+            <div class="p-5 space-y-3">
+              <p class="text-xs font-medium text-slate-500">👥 ผู้พัฒนา: ${esc(s.team)}</p>
+              <div class="bg-orange-50 border border-orange-100 rounded-xl p-2.5 text-xs text-orange-800">
+                <strong>🎯 แก้ปัญหาชุมชน:</strong> ${esc(s.problemTitle)}
+              </div>
+              <p class="text-sm text-slate-600 line-clamp-2">${esc(s.concept)}</p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                ${s.tags.map(t => `<span class="text-[11px] px-2.5 py-0.5 bg-slate-100 text-slate-600 rounded-md font-medium">#${esc(t)}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-2 flex gap-2">
+            <button onclick="openShowcaseDetail(${s.id})" class="flex-1 bg-slate-900 hover:bg-blue-600 text-white text-sm font-medium py-2.5 rounded-xl transition">ดูแนวคิดและผลลัพธ์</button>
+            <button onclick="likeShowcase(${s.id})" class="px-4 py-2.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-sm font-medium transition">👏 ${s.likes}</button>
+          </div>
+        </div>
+      `).join('');
+      updateStats();
+    }
+
+    function openShowcaseDetail(id) {
+      const s = showcases.find(x => x.id === id);
+      if (!s) return;
+      const hasValidMedia = s.mediaUrl && (s.mediaUrl.startsWith('http://') || s.mediaUrl.startsWith('https://'));
+
+      document.getElementById('detail-modal-content').innerHTML = `
+        <div class="space-y-4">
+          <div class="rounded-2xl bg-gradient-to-br ${s.color} p-6 text-white">
+            <span class="text-xs bg-white/20 px-2.5 py-1 rounded-lg">ปีการศึกษา ${esc(s.year)}</span>
+            <h2 class="text-2xl font-bold mt-2">${esc(s.title)}</h2>
+            <p class="text-sm opacity-90 mt-1">👥 ${esc(s.team)}</p>
+          </div>
+          <div class="bg-orange-50 border border-orange-200 p-4 rounded-2xl flex items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-bold text-orange-600">🎯 โจทย์ปัญหาที่แก้ไข</p>
+              <p class="text-sm font-medium text-slate-800">${esc(s.problemTitle)}</p>
+            </div>
+            ${s.problemId > 0 ? `<button onclick="closeModal('detail-modal'); switchTab('problems'); openProblemDetail(${s.problemId})" class="shrink-0 text-xs bg-white border border-orange-200 text-orange-700 px-3 py-1.5 rounded-lg font-medium">ดูโจทย์เดิม</button>` : ''}
+          </div>
+          <div class="space-y-3">
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+              <h4 class="text-xs font-bold text-slate-500 uppercase mb-1">⚙️ แนวคิดและหลักการทำงาน</h4>
+              <p class="text-sm text-slate-700 leading-relaxed">${esc(s.concept)}</p>
+            </div>
+            <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-200">
+              <h4 class="text-xs font-bold text-emerald-700 uppercase mb-1">✨ ผลลัพธ์จากการนำไปใช้จริง</h4>
+              <p class="text-sm text-emerald-900 leading-relaxed">${esc(s.impact)}</p>
+            </div>
+          </div>
+          ${hasValidMedia ? `
+            <a href="${esc(s.mediaUrl)}" target="_blank" rel="noopener noreferrer" class="block text-center bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 font-medium py-2.5 rounded-xl text-sm transition">
+              🎥 เปิดดูรูปภาพ / วิดีโอสาธิตการทำงาน ↗
+            </a>
+          ` : ''}
+          <button onclick="likeShowcase(${s.id}); openShowcaseDetail(${s.id})" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-medium py-3 rounded-xl transition">
+            👏 ปรบมือให้กำลังใจนักประดิษฐ์ (${s.likes} ครั้ง)
+          </button>
+        </div>
+      `;
+      openModal('detail-modal');
+    }
+
+    function likeShowcase(id) {
+      const s = showcases.find(x => x.id === id);
+      s.likes += 1;
+      renderShowcase();
+      showToast(`👏 ส่งกำลังใจให้ "${s.team}" แล้ว!`);
+      postToSheets({ action: 'likeShowcase', id: id });
+    }
+
+    async function handleNewProblem(e) {
+      e.preventDefault();
+      const reporter = currentUser ? `${currentUser.name} (${currentUser.email})` : "คนในชุมชนและโรงเรียน";
+      const newProblem = {
+        id: Date.now(),
+        title: document.getElementById('new-p-title').value.trim(),
+        category: document.getElementById('new-p-cat').value,
+        location: document.getElementById('new-p-loc').value.trim(),
+        desc: document.getElementById('new-p-desc').value.trim(),
+        status: "open",
+        urgency: "ใหม่",
+        affected: reporter,
+        recommendedLearnId: 1,
+        challengeCount: 0
+      };
+
+      problems.unshift(newProblem);
+      renderProblems();
+      closeModal('submit-modal');
+      e.target.reset();
+      switchTab('problems');
+
+      if (isSheetsConnected()) {
+        showToast("⏳ กำลังบันทึกปัญหาลง Google Sheets...");
+        await postToSheets({ action: 'addProblem', data: newProblem });
+        showToast("✅ บันทึกปัญหาชุมชนลง Google Sheets เรียบร้อย!");
+      } else {
+        showToast("✅ เพิ่มปัญหาชุมชนเรียบร้อย!");
+      }
+    }
+
+    // ================= 9. MODAL & INIT =================
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+    function openSubmitModal() { openModal('submit-modal'); }
+
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').innerText = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => toast.classList.add('hidden'), 3400);
+    }
+
+    function renderAll() {
+      updateStats();
+      renderProblems();
+      renderLearning();
+      renderShowcase();
+    }
+
+    initAuth();
+    switchTab('home');
+    renderAll();
+    loadDataFromSheets();
+  </script>
+</body>
+</html>
